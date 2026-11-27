@@ -15,7 +15,7 @@ DEFAULT = {
     "niche": "High-potential US mix: AI and technology, business, science, innovation, amazing facts, consumer know-how and useful lifestyle ideas",
     "audience": "Adults in the United States",
     "style": "Faceless cinematic AI videos with a strong hook and natural American English narration",
-    "text_model": "gemini-3.8-flash",
+    "text_model": "gemini-3.6-flash",
     "video_model": "gemini-omni-1.1-flash",
     "timezone": "America/New_York",
     "daily_post_time": "19:00",
@@ -68,7 +68,7 @@ def make_plan(cfg, topic_hint=""):
 Audience: {cfg['audience']}. Niche: {cfg['niche']}. Style: {cfg['style']}.
 Topic hint: {topic_hint or 'Pick one fresh, high-interest evergreen subject for American viewers'}.
 Avoid these recent topics: {json.dumps(recent)}.
-Write fluent American English and US spelling. Make a concise 20-35 second voiceover with a strong hook.
+Write fluent American English and US spelling. Make an 8-10 second voiceover of about 18-22 words, with a strong hook and one clear takeaway.
 Return JSON with exactly: topic, title, description, script, visual_prompt, hashtags.
 Use facts you are confident are true. Never invent statistics, studies, quotes or breaking-news claims.
 Avoid medical, legal or personalised financial advice. Create a coherent faceless vertical 9:16 visual prompt.
@@ -91,7 +91,7 @@ Use clear natural American English voiceover and speak this script accurately: {
 Add subtle background sound below the narration. Use a compelling opening visual and coherent story.
 No on-screen text, captions, logos, watermarks, copyrighted characters or recognisable commercial music."""
     result = client().interactions.create(model=cfg["video_model"], input=prompt,
-        response_format={"type": "video", "aspect_ratio": "9:16"})
+        response_format={"type": "video", "aspect_ratio": "9:16", "duration": "10s"})
     data = getattr(getattr(result, "output_video", None), "data", None)
     if not data:
         raise RuntimeError("No video returned. Check Gemini Omni access and paid-tier billing.")
