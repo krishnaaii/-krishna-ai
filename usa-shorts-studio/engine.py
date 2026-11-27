@@ -162,7 +162,7 @@ def upload_facebook(path, plan, cfg):
     finish = requests.post(endpoint, data={"upload_phase": "FINISH", "video_id": video_id,
         "video_state": "PUBLISHED" if cfg["auto_publish"] else "DRAFT",
         "title": plan["title"][:255], "description": plan["description"] + "\n\n" + tags,
-        "access_token": token}, timeout=120)
+        "is_ai_generated": "true", "access_token": token}, timeout=120)
     finish.raise_for_status()
     response = finish.json()
     if response.get("success") is False:
